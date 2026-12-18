@@ -1,0 +1,85 @@
+[gd_scene load_steps=9 format=3 uid="uid://dv5t1t7mh6i8m"]
+
+[ext_resource type="Script" uid="uid://dnvaefbnpwd6w" path="res://areas/intro/intro.gd" id="1_ol8i6"]
+[ext_resource type="Texture2D" uid="uid://b77tv1dk4g8br" path="res://areas/intro/intro.png" id="1_svbom"]
+[ext_resource type="Texture2D" uid="uid://dsbqovwjbaww" path="res://entities/player/idle_front.png" id="2_gwelp"]
+[ext_resource type="Texture2D" uid="uid://cgl560nwrbxm4" path="res://ui/text_slot/talking.png" id="3_kb1uw"]
+[ext_resource type="AudioStream" uid="uid://b4xllbtws0mw4" path="res://areas/intro/door.mp3" id="5_mkk2y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kb1uw"]
+atlas = ExtResource("2_gwelp")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol8i6"]
+atlas = ExtResource("2_gwelp")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mkk2y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kb1uw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol8i6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.5
+}]
+
+[node name="Intro" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_ol8i6")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("1_svbom")
+centered = false
+
+[node name="Player" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(853, 687)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_mkk2y")
+autoplay = "default"
+
+[node name="Speech" type="Sprite2D" parent="."]
+position = Vector2(860, 894)
+scale = Vector2(7, 7)
+texture = ExtResource("3_kb1uw")
+
+[node name="Text" type="Label" parent="Speech"]
+offset_left = -44.0
+offset_top = -10.0
+offset_right = 556.0
+offset_bottom = 123.0
+scale = Vector2(0.15, 0.15)
+theme_override_font_sizes/font_size = 33
+text = "Text"
+autowrap_mode = 3
+
+[node name="Name" type="Label" parent="Speech"]
+offset_left = -43.0
+offset_top = -15.4286
+offset_right = 397.0
+offset_bottom = 47.5714
+scale = Vector2(0.05, 0.05)
+theme_override_font_sizes/font_size = 45
+text = "Eggwin"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="Speech"]
+offset_left = 18.2857
+offset_top = 11.0
+offset_right = 344.286
+offset_bottom = 53.0
+scale = Vector2(0.1, 0.1)
+theme_override_font_sizes/font_size = 25
+text = "[spacebar] to continue"
+
+[node name="Door" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_mkk2y")
+volume_db = 0.5

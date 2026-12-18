@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Level" load_steps=3 format=3 uid="uid://dkritck8fuxs"]
+
+[ext_resource type="Script" uid="uid://bacv8kj13u50b" path="res://entities/levels/level.gd" id="1_6ngdt"]
+[ext_resource type="PackedScene" uid="uid://bkrjlyu0d1ki3" path="res://entities/levels/level_07/level_07.tscn" id="1_aknkw"]
+
+[resource]
+script = ExtResource("1_6ngdt")
+number = 7
+name = "Shellish Obstacles"
+time = 120
+scene = ExtResource("1_aknkw")
+metadata/_custom_type_script = "uid://bacv8kj13u50b"

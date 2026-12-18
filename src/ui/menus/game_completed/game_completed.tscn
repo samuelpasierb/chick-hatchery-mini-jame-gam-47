@@ -1,0 +1,175 @@
+[gd_scene load_steps=19 format=3 uid="uid://xkdydp6pgko3"]
+
+[ext_resource type="PackedScene" uid="uid://b2fckmudybsd6" path="res://ui/menu_button/menu_button.tscn" id="1_30n6c"]
+[ext_resource type="Script" uid="uid://d0hay63oqn0w0" path="res://ui/menus/game_completed/game_completed.gd" id="1_isr7t"]
+[ext_resource type="Texture2D" uid="uid://ddru2qtgcftwk" path="res://areas/ending/chick.png" id="2_h4wae"]
+
+[sub_resource type="Curve2D" id="Curve2D_h4wae"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -128, 512, 0, 0, 0, 0, 2048, 512)
+}
+point_count = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a758b"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvu5r"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udohw"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(416, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hryk8"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(448, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_isr7t"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_supx8"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo28w"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bv2jg"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bprf"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56bxk"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5wcxa"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40lt1"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ts8d"]
+atlas = ExtResource("2_h4wae")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xo28w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a758b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvu5r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udohw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hryk8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_isr7t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_supx8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xo28w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bv2jg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bprf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56bxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5wcxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40lt1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ts8d")
+}],
+"loop": false,
+"name": &"look",
+"speed": 5.0
+}]
+
+[node name="GameCompleted" type="Node2D"]
+process_mode = 2
+script = ExtResource("1_isr7t")
+
+[node name="Label" type="Label" parent="."]
+offset_top = 128.0
+offset_right = 1920.0
+offset_bottom = 384.0
+theme_override_font_sizes/font_size = 100
+text = "EGGCEPTIONAL WORK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+offset_top = 328.0
+offset_right = 1920.0
+offset_bottom = 370.0
+theme_override_font_sizes/font_size = 30
+text = "Thank you for playing!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(1920, 380)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = 504.0
+offset_right = 1920.0
+offset_bottom = 936.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="MainMenu" parent="Buttons" instance=ExtResource("1_30n6c")]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="Resume" parent="Buttons" instance=ExtResource("1_30n6c")]
+layout_mode = 2
+text = "QUIT THE GAME"
+
+[node name="Path" type="Path2D" parent="."]
+curve = SubResource("Curve2D_h4wae")
+
+[node name="Pos" type="PathFollow2D" parent="Path"]
+position = Vector2(-128, 512)
+
+[node name="Chick" type="AnimatedSprite2D" parent="Path/Pos"]
+texture_filter = 1
+position = Vector2(-8, -8)
+scale = Vector2(7, 7)
+sprite_frames = SubResource("SpriteFrames_xo28w")
+animation = &"look"
+autoplay = "default"

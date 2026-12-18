@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3 uid="uid://bdohs538j72c1"]
+
+[ext_resource type="PackedScene" uid="uid://b2fckmudybsd6" path="res://ui/menu_button/menu_button.tscn" id="1_3a2ww"]
+[ext_resource type="Script" uid="uid://dfbv11xm8d7kq" path="res://ui/menus/pause_menu/pause_menu.gd" id="1_57ky2"]
+
+[node name="PauseMenu" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_57ky2")
+
+[node name="Darken" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.392157)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(1920, 1080)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Resume" parent="Buttons" instance=ExtResource("1_3a2ww")]
+layout_mode = 2
+text = "RESUME"
+
+[node name="Retry" parent="Buttons" instance=ExtResource("1_3a2ww")]
+layout_mode = 2
+text = "TRY AGAIN"
+
+[node name="MainMenu" parent="Buttons" instance=ExtResource("1_3a2ww")]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="Quit" parent="Buttons" instance=ExtResource("1_3a2ww")]
+layout_mode = 2
+text = "QUIT THE GAME"

@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://fv3ei4qms1se"]
+
+[ext_resource type="Shader" uid="uid://x0gw3l3lugmk" path="res://entities/button/shaders/blue.gdshader" id="1_h2fbb"]
+
+[resource]
+shader = ExtResource("1_h2fbb")

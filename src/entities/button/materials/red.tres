@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cuicxq88nr7to"]
+
+[ext_resource type="Shader" uid="uid://cwiii8pibmhir" path="res://entities/button/shaders/red.gdshader" id="1_i01p1"]
+
+[resource]
+shader = ExtResource("1_i01p1")

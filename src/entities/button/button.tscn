@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6yksb5mma4hc"]
+
+[ext_resource type="Texture2D" uid="uid://dwkn4bfbvnpg8" path="res://entities/button/button.png" id="1_4tlb3"]
+[ext_resource type="Script" uid="uid://ddbauwyhlsghq" path="res://entities/button/button.gd" id="1_6bgj0"]
+[ext_resource type="Material" uid="uid://fv3ei4qms1se" path="res://entities/button/materials/blue.tres" id="2_6bgj0"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x1tbq"]
+radius = 4.0
+height = 18.0
+
+[node name="Button" type="StaticBody2D"]
+texture_filter = 1
+script = ExtResource("1_6bgj0")
+
+[node name="Image" type="Sprite2D" parent="."]
+material = ExtResource("2_6bgj0")
+texture = ExtResource("1_4tlb3")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 11)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_x1tbq")

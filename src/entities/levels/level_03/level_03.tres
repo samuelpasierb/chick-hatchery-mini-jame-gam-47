@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Level" load_steps=3 format=3 uid="uid://x534t665lci6"]
+
+[ext_resource type="PackedScene" uid="uid://qsghilxx31gb" path="res://entities/levels/level_03/level_03.tscn" id="1_6ocax"]
+[ext_resource type="Script" uid="uid://bacv8kj13u50b" path="res://entities/levels/level.gd" id="1_wrjsp"]
+
+[resource]
+script = ExtResource("1_wrjsp")
+number = 3
+name = "Yolk Walk"
+time = 60
+scene = ExtResource("1_6ocax")
+metadata/_custom_type_script = "uid://bacv8kj13u50b"

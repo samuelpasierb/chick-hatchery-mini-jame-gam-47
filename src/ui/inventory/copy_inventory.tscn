@@ -1,0 +1,90 @@
+[gd_scene load_steps=8 format=3 uid="uid://bnsxd8mngf26j"]
+
+[ext_resource type="Script" uid="uid://bwenkjnjkqvjc" path="res://ui/inventory/copy_inventory.gd" id="1_exy5c"]
+[ext_resource type="Texture2D" uid="uid://cfj0pr71aihdv" path="res://ui/copy_slot/copy_slot.png" id="1_vq8rv"]
+[ext_resource type="Texture2D" uid="uid://cts536f7uv67s" path="res://ui/copy_slot/invert_copy.png" id="2_oiims"]
+[ext_resource type="Texture2D" uid="uid://c8vj27kgubcob" path="res://ui/copy_slot/short_copy.png" id="4_eg2kd"]
+[ext_resource type="Texture2D" uid="uid://c84dkk37ere60" path="res://ui/copy_slot/float_copy.png" id="5_i27tj"]
+[ext_resource type="Texture2D" uid="uid://qvv55qh2tqp2" path="res://ui/copy_slot/blind_copy.png" id="5_qtwj1"]
+[ext_resource type="AudioStream" uid="uid://ct57bopkag6m8" path="res://ui/copy_slot/sound.mp3" id="7_7vxvm"]
+
+[node name="CopyInventory" type="HBoxContainer"]
+texture_filter = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 616.0
+offset_top = -1016.0
+offset_right = 1128.0
+offset_bottom = -748.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+script = ExtResource("1_exy5c")
+
+[node name="Slot1" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0.392157)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Background" type="Sprite2D" parent="Slot1"]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_oiims")
+centered = false
+
+[node name="Slot2" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0.392157)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Background" type="Sprite2D" parent="Slot2"]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_eg2kd")
+centered = false
+
+[node name="Slot3" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0.392157)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Background" type="Sprite2D" parent="Slot3"]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_qtwj1")
+centered = false
+
+[node name="Slot4" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0.392157)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Background" type="Sprite2D" parent="Slot4"]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_i27tj")
+centered = false
+
+[node name="Disable" type="Control" parent="."]
+visible = false
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Background" type="Sprite2D" parent="Disable"]
+scale = Vector2(2, 2)
+texture = ExtResource("1_vq8rv")
+centered = false
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_7vxvm")
+volume_db = 1.0
+
+[connection signal="gui_input" from="Slot1" to="." method="_on_slot1_click"]
+[connection signal="gui_input" from="Slot2" to="." method="_on_slot2_click"]
+[connection signal="gui_input" from="Slot3" to="." method="_on_slot3_click"]
+[connection signal="gui_input" from="Slot4" to="." method="_on_slot4_click"]
+[connection signal="gui_input" from="Disable" to="." method="_on_disable_click"]

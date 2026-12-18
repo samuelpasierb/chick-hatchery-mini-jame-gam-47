@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3 uid="uid://b2fckmudybsd6"]
+
+[ext_resource type="Script" uid="uid://bn7p81wsrp25b" path="res://ui/menu_button/menu_button.gd" id="1_sstjf"]
+[ext_resource type="Texture2D" uid="uid://bw27u7lwm4h76" path="res://ui/menu_button/art/menu_button_normal.png" id="2_i7tdt"]
+[ext_resource type="Texture2D" uid="uid://ujps6h8qo26c" path="res://ui/menu_button/art/menu_button_pressed.png" id="3_mqoyo"]
+[ext_resource type="Texture2D" uid="uid://dswmdssun1185" path="res://ui/menu_button/art/menu_button_hover.png" id="4_hqayf"]
+[ext_resource type="AudioStream" uid="uid://0mxmnjgicjbi" path="res://ui/menu_button/sound/click.mp3" id="5_saj5s"]
+
+[node name="MenuButton" type="Control"]
+custom_minimum_size = Vector2(336, 80)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_sstjf")
+
+[node name="Button" type="TextureButton" parent="."]
+texture_filter = 1
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -32.0
+offset_right = 160.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_i7tdt")
+texture_pressed = ExtResource("3_mqoyo")
+texture_hover = ExtResource("4_hqayf")
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Button"]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 32
+text = "START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Click" type="AudioStreamPlayer2D" parent="."]
+process_mode = 3
+stream = ExtResource("5_saj5s")
+volume_db = 1.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

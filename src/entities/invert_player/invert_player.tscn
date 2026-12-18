@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dk2gjli5kq50w"]
+
+[ext_resource type="Script" uid="uid://djyfnk7ajvgg3" path="res://entities/invert_player/invert_player.gd" id="1_2u83p"]
+[ext_resource type="SpriteFrames" uid="uid://78fji7scw6x2" path="res://entities/player/player_animation.tres" id="2_2u83p"]
+[ext_resource type="AudioStream" uid="uid://btthn46xb4uoq" path="res://entities/player/walking.mp3" id="3_6wble"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sfv1e"]
+radius = 15.0
+height = 112.0
+
+[node name="InvertPlayer" type="CharacterBody2D"]
+collision_mask = 10
+script = ExtResource("1_2u83p")
+
+[node name="Animation" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_2u83p")
+animation = &"walking"
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_sfv1e")
+
+[node name="Creak" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_6wble")
+volume_db = 10.0

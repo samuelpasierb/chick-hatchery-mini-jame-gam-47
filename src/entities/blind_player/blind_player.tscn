@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://bwh4q1yo352n0"]
+
+[ext_resource type="Script" uid="uid://c1lv0dum1sy14" path="res://entities/blind_player/blind_player.gd" id="1_ixk34"]
+[ext_resource type="SpriteFrames" uid="uid://78fji7scw6x2" path="res://entities/player/player_animation.tres" id="2_ixk34"]
+[ext_resource type="Texture2D" uid="uid://byvhllcu6p06l" path="res://entities/blind_player/light.webp" id="3_ixcff"]
+[ext_resource type="AudioStream" uid="uid://btthn46xb4uoq" path="res://entities/player/walking.mp3" id="4_c22g3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sfv1e"]
+radius = 15.0
+height = 112.0
+
+[node name="BlindPlayer" type="CharacterBody2D"]
+texture_filter = 1
+collision_mask = 10
+script = ExtResource("1_ixk34")
+
+[node name="Animation" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_ixk34")
+animation = &"idle"
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_sfv1e")
+
+[node name="Light" type="PointLight2D" parent="."]
+range_layer_min = -1
+range_layer_max = -1
+texture = ExtResource("3_ixcff")
+
+[node name="Creak" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_c22g3")
+volume_db = 10.0

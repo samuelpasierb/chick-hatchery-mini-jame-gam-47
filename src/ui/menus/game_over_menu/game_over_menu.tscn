@@ -1,0 +1,52 @@
+[gd_scene load_steps=3 format=3 uid="uid://dc6s55gosw3ur"]
+
+[ext_resource type="SpriteFrames" uid="uid://cpupmvw5b0560" path="res://entities/egg/egg.tres" id="1_i1t15"]
+[ext_resource type="PackedScene" uid="uid://b2fckmudybsd6" path="res://ui/menu_button/menu_button.tscn" id="1_x7wq2"]
+
+[node name="GameOverMenu" type="Node2D"]
+process_mode = 2
+
+[node name="Darken" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.392157)
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1080, 0, 1080)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(960, 544)
+scale = Vector2(10, 10)
+sprite_frames = ExtResource("1_i1t15")
+animation = &"hatch_loop"
+autoplay = "hatch_loop"
+
+[node name="Label" type="Label" parent="."]
+offset_top = 128.0
+offset_right = 1920.0
+offset_bottom = 384.0
+theme_override_font_sizes/font_size = 100
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(1920, 380)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = 648.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="MainMenu" parent="Buttons" instance=ExtResource("1_x7wq2")]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="Resume" parent="Buttons" instance=ExtResource("1_x7wq2")]
+layout_mode = 2
+text = "TRY AGAIN"

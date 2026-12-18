@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://belpvf3c8jse0"]
+
+[ext_resource type="Script" uid="uid://bfb8fmuotjbcc" path="res://entities/player/player.gd" id="1_symyc"]
+[ext_resource type="SpriteFrames" uid="uid://78fji7scw6x2" path="res://entities/player/player_animation.tres" id="2_abrql"]
+[ext_resource type="PackedScene" uid="uid://241okv30d02j" path="res://entities/egg/egg.tscn" id="3_sglur"]
+[ext_resource type="AudioStream" uid="uid://btthn46xb4uoq" path="res://entities/player/walking.mp3" id="4_bls4j"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sfv1e"]
+radius = 15.0
+height = 112.0
+
+[node name="Player" type="CharacterBody2D"]
+texture_filter = 1
+collision_mask = 10
+script = ExtResource("1_symyc")
+
+[node name="Animation" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_abrql")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_sfv1e")
+
+[node name="Egg" parent="." instance=ExtResource("3_sglur")]
+position = Vector2(0, -69)
+
+[node name="Creak" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_bls4j")
+volume_db = 6.0
+area_mask = 9

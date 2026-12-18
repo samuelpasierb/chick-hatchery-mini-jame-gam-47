@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Level" load_steps=3 format=3 uid="uid://bsbsv6gnvin10"]
+
+[ext_resource type="Script" uid="uid://bacv8kj13u50b" path="res://entities/levels/level.gd" id="1_3y5rd"]
+[ext_resource type="PackedScene" uid="uid://bosd7gy7sxtmq" path="res://entities/levels/level_08/level_08.tscn" id="1_6m3te"]
+
+[resource]
+script = ExtResource("1_3y5rd")
+number = 8
+name = "Eggcellent Journey"
+time = 120
+scene = ExtResource("1_6m3te")
+metadata/_custom_type_script = "uid://bacv8kj13u50b"

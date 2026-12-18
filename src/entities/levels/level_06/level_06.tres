@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Level" load_steps=3 format=3 uid="uid://cml3w5qao8x32"]
+
+[ext_resource type="PackedScene" uid="uid://dip0wdwrjkssk" path="res://entities/levels/level_06/level_06.tscn" id="1_dw7rx"]
+[ext_resource type="Script" uid="uid://bacv8kj13u50b" path="res://entities/levels/level.gd" id="1_u6oyy"]
+
+[resource]
+script = ExtResource("1_u6oyy")
+number = 6
+name = "Scrambled Floor"
+time = 120
+scene = ExtResource("1_dw7rx")
+metadata/_custom_type_script = "uid://bacv8kj13u50b"
